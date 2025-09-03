@@ -1,10 +1,13 @@
 import json
+import argparse
 
-# Specify the path to your JSON file
-json_file_path = "servers.json"
+# Set up argument parser
+parser = argparse.ArgumentParser(description="Filter servers from a JSON file where haslaps is false.")
+parser.add_argument("-f", "--file", required=True, help="Path to the JSON file")
+args = parser.parse_args()
 
 try:
-    with open(json_file_path, 'r', encoding='utf-8-sig') as file:
+    with open(args.file, 'r', encoding='utf-8-sig') as file:
         data = json.load(file)
 
     # Access the "data" array
@@ -21,6 +24,7 @@ try:
             })
 
     # Display the results
+    print(f" ")
     if filtered_data:
         for item in filtered_data:
             print(f"[+] Name: {item['name']} [-] Status: {item['haslaps']}")
@@ -28,8 +32,8 @@ try:
         print("No servers with haslaps: false found.")
 
 except FileNotFoundError:
-    print(f"Error: The file {json_file_path} was not found.")
+    print(f"Error: The file {args.file} was not found.")
 except json.JSONDecodeError as e:
-    print(f"Error: The file {json_file_path} contains invalid JSON at position {e.pos}: {e}")
+    print(f"Error: The file {args.file} contains invalid JSON at position {e.pos}: {e}")
 except Exception as e:
     print(f"An unexpected error occurred: {e}")
